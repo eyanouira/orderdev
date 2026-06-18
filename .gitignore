@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Node/npm
+node_modules/
+npm-debug.log
+yarn-error.log
+.npm
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Redis
+dump.rdb
+
+# Presentations
+*.pptx
+*.html
+
+# Temporary files
+create_presentation.py
+create_presentation_with_notes.py
+
+# Node modules in frontend
+frontend/node_modules/
+frontend/dist/
+
+# Backend virtual env
+backend/venv/
+
+# PostgreSQL volumes
+postgres_data/
+redis_data/

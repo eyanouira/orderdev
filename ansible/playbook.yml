@@ -1,0 +1,64 @@
+---
+- name: Deploy OrderOps Application
+  hosts: all
+  become: yes
+  vars:
+    app_dir: "/opt/orderdevops"
+    repo_url: "https://github.com/eyano/orderdevops.git" # Example repo
+
+  tasks:
+    - name: Install required packages
+      apt:
+        name:
+          - git
+          - curl
+          - apt-transport-https
+          - ca-certificates
+          - software-properties-common
+        state: present
+        update_cache: yes
+
+    - name: Install Docker
+      shell: |
+        curl -fsSL https://get.docker.com -o get-docker.sh
+        sh get-docker.sh
+      args:
+        creates: /usr/bin/docker
+
+    - name: Install Docker Compose
+      get_url:
+        url: "https://github.com/docker/compose/releases/download/v2.24.5/docker-compose-linux-x86_64"
+        dest: /usr/local/bin/docker-compose
+        mode: 'a+x'
+
+    - name: Ensure app directory exists
+      file:
+        path: "{{ app_dir }}"
+        state: directory
+        mode: '0755'
+
+    - name: Copy application files
+      copy:
+        src: ../
+        dest: "{{ app_dir }}/"
+        mode: preserve
+
+    - name: Ensure deploy script is executable
+      file:
+        path: "{{ app_dir }}/scripts/deploy.sh"
+        mode: 'a+x'
+
+    - name: Ensure healthcheck script is executable
+      file:
+        path: "{{ app_dir }}/scripts/healthcheck.sh"
+        mode: 'a+x'
+
+    - name: Run deployment script
+      command:
+        cmd: ./scripts/deploy.sh
+        chdir: "{{ app_dir }}"
+      register: deploy_result
+
+    - name: Show deployment output
+      debug:
+        var: deploy_result.stdout_lines
