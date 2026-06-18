@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const Card = ({ title, value, subtitle, icon, trend, trendUp }) => {
+export const Card = ({ the title, value, subtitle, icon, trend, trendUp }) => {
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex flex-col hover:shadow-md transition-shadow duration-300">
       <div className="flex justify-between items-start mb-4">
